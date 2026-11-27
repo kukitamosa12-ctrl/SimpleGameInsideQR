@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><body style="background:#000;color:#0f0;text-align:center"><h3>SPACE INVADERS</h3><canvas id="g" width="250" height="200"></canvas><p>← → MOVE | SPACE SHOOT</p><script>let c=document.getElementById("g"),x=c.getContext("2d"),
+p=125,b=[],e=Array.from({length:10},(_,i)=>[i*23+10,20]),
+s=0,k={};
+onkeydown=a=>k[a.key]=1;
+onkeyup=a=>k[a.key]=0;
+function game(){
+x.clearRect(0,0,250,200);
+x.fillStyle="#0f0";
+if(k.ArrowLeft)p-=3;
+if(k.ArrowRight)p+=3;
+if(k[" "]&&b.length<5)b.push([p,175]);
+x.fillRect(p-8,180,16,8);
+b.forEach(a=>{a[1]-=4;x.fillRect(a[0],a[1],3,6)});
+e.forEach(a=>{
+a[1]+=0.15;
+x.fillRect(a[0],a[1],12,9);
+b.forEach((v,i)=>{
+if(Math.abs(v[0]-a[0])<12&&Math.abs(v[1]-a[1])<9){
+e.splice(e.indexOf(a),1);
+b.splice(i,1);s++;
+}});
+});
+b=b.filter(a=>a[1]>0);
+if(!e.length)e=Array.from({length:10},(_,i)=>[i*23+10,20]);
+x.fillText("SCORE: "+s,5,12);
+requestAnimationFrame(game);
+}
+game();</script></body></html>
